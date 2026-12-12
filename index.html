@@ -120,8 +120,8 @@ function loadScript(){
   "Hi this is Cezar with SSAG — quick question, are you currently handling your mobile security in-house or outsourcing it?";
 }
 
-function csvCell(value){const raw=String(value??'');const safe=/^[\\s\\x00-\\x1f]*[=+\\-@]/.test(raw)?"'"+raw:raw;return '"'+safe.replace(/"/g,'""')+'"';}
-function exportCSV(){const headers=['Name','Phone','Company','Notes','Result','Date'];const rows=leads.map(l=>[l.name,l.phone,l.company,l.notes,l.result,l.date].map(csvCell).join(','));const blob=new Blob([[headers.map(csvCell).join(','),...rows].join('\\r\\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='leads.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function csvCell(value){const raw=String(value??'');const safe=/^[\s\x00-\x1f]*[=+\-@]/.test(raw)?"'"+raw:raw;return '"'+safe.replace(/"/g,'""')+'"';}
+function exportCSV(){const headers=['Name','Phone','Company','Notes','Result','Date'];const rows=leads.map(l=>[l.name,l.phone,l.company,l.notes,l.result,l.date].map(csvCell).join(','));const blob=new Blob([[headers.map(csvCell).join(','),...rows].join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='leads.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 
 function exportJSON(){
   const blob = new Blob([JSON.stringify(leads)]);
